@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Núi Bà Đen – Nóc Nhà Nam Bộ | Tây Ninh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  /* Sacred Mountain Refined – Mystical & Peaceful Palette 2026 */
+  /* Primary: Deep Forest Green – rừng núi, thiên nhiên linh thiêng */
+  --primary: #005f73;
+  --primary-dark: #003f4d;
+  --primary-light: #0a9396;
+  --accent-light: #f4b35e;
+  --bg: #b3e2f5;
+  --bg-light: #90f4ed;
+  --bg-dark: #001219;
+  --secondary: #0a9396;
+  --secondary-light: #34b8b8;
+  --smoke: rgba(0,31,41,0.06);
+  --ink: #001219;
+  --cream: #000000;
+  --jade: #0a9396;
+  --navy: #001219;
+  --contrast: #bb3e03;
+  --text-main: #000000;        /* Đổi từ màu tối sang màu Trắng thuần để nổi trên nền tối */
+  --text-secondary: #100404;   /* Màu xám sáng cho các đoạn mô tả */
+  --accent-pale: #FFD27F;      /* Màu vàng cam sáng hơn để tiêu đề không bị chìm */
+  --accent: #FFB703;
+ 
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ─── NAV ─── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 4rem;
+  transition: all 0.5s ease;
+}
+#nav.scrolled {
+   background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid rgba(238,155,0,0.2);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--primary);
+}
+.nav-logo span { color: var(--accent); font-style: italic; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(28,43,34,0.6); text-decoration: none;
+  transition: color 0.3s ease, padding 0.3s ease;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { color: var(--primary); border-bottom-color: var(--accent); }
+.nav-cta {
+  background: transparent; border: 2px solid var(--accent);
+  color: var(--accent); padding: 0.55rem 1.5rem;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative; overflow: hidden;
+  font-weight: 600;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--accent); z-index: -1;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-cta:hover {
+  color: rgb(118, 18, 18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(238,155,0,0.3);
+}
+.nav-cta:hover::before { transform: translateX(0); }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* Sky gradient layers */
+.hero-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(165,214,208,0.15) 0%, transparent 60%),
+    linear-gradient(180deg,
+      #0a9396 0%,
+      #005f73 30%,
+      #0f2818 60%,
+      #081810 100%
+    );
+}
+
+/* Stars */
+.hero-stars {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    radial-gradient(1px 1px at 10% 8%, rgba(12, 157, 72, 0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 15%, rgba(240,237,232,0.6) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 40% 6%, rgba(240,237,232,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 12%, rgba(240,237,232,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 5%, rgba(240,237,232,0.8) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 18%, rgba(240,237,232,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 9%, rgba(240,237,232,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 22%, rgba(240,237,232,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 28%, rgba(240,237,232,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 20%, rgba(240,237,232,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 25%, rgba(240,237,232,0.8) 0%, transparent 100%);
+}
+
+/* Mountain silhouette */
+.hero-mountain {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  height: 75%;
+}
+.hero-mountain svg { width: 100%; height: 100%; display: block; }
+
+/* Mist layers */
+.mist-layer {
+  position: absolute; left: -20%; right: -20%; z-index: 3;
+  height: 180px; border-radius: 50%;
+  filter: blur(35px);
+  animation: mistDrift 0s linear infinite;
+}
+.mist-1 {
+  bottom: 28%; height: 120px;
+  background: radial-gradient(ellipse, rgba(200,197,190,0.18) 0%, transparent 70%);
+  animation-duration: 18s; animation-delay: 0s;
+}
+.mist-2 {
+  bottom: 22%; height: 150px;
+  background: radial-gradient(ellipse, rgba(200,197,190,0.12) 0%, transparent 70%);
+  animation-duration: 24s; animation-delay: -8s;
+}
+.mist-3 {
+  bottom: 15%; height: 200px;
+  background: radial-gradient(ellipse, rgba(240,237,232,0.15) 0%, transparent 70%);
+  animation-duration: 30s; animation-delay: -15s;
+}
+.mist-4 {
+  bottom: 8%; height: 180px;
+  background: radial-gradient(ellipse, rgba(240,237,232,0.1) 0%, transparent 70%);
+  animation-duration: 20s; animation-delay: -5s;
+}
+@keyframes mistDrift {
+  0% { transform: translateX(-5%) scaleY(1); opacity: 0.8; }
+  33% { transform: translateX(3%) scaleY(1.1); opacity: 1; }
+  66% { transform: translateX(-2%) scaleY(0.9); opacity: 0.7; }
+  100% { transform: translateX(-5%) scaleY(1); opacity: 0.8; }
+}
+
+/* Glow at mountain top */
+.hero-glow {
+  position: absolute; z-index: 2;
+  width: 400px; height: 200px;
+  top: 28%; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(238,155,0,0.12) 0%, transparent 70%);
+  filter: blur(20px);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Lantern particles */
+.lanterns { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.lantern {
+  position: absolute;
+  width: 6px; height: 9px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(ellipse, rgba(238,155,0,0.9) 0%, rgba(238,155,0,0.3) 100%);
+  box-shadow: 0 0 12px 4px rgba(238,155,0,0.4);
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+.lantern::after {
+  content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 5px; background: rgba(238,155,0,0.5);
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+  10% { opacity: 0.9; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(-120vh) translateX(var(--drift)) scale(0.4); opacity: 0; }
+}
+
+/* Hero content */
+.hero-content {
+  position: relative; z-index: 10;
+  text-align: center; padding: 2rem;
+  animation: heroFadeIn 1.8s ease forwards;
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--cream);
+  border-top: 1px solid rgba(238,155,0,0.4);
+  border-bottom: 1px solid rgba(238,155,0,0.4);
+  padding: 0.4rem 1.5rem; margin-bottom: 2rem;
+  background: rgba(238,155,0,0.08);
+  font-weight: 600;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300; font-style: italic; line-height: 1;
+  color: #ffffff; margin-bottom: 0.4rem;
+  text-shadow: 0 2px 40px rgba(0,0,0,0.4);
+}
+.hero-title em { font-style: italic; color: var(--accent); display: block; }
+.hero-sub-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(248,245,240,0.85); margin-bottom: 0.8rem; letter-spacing: 0.05em;
+}
+.hero-divider {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin: 1.5rem 0;
+}
+.hero-divider-line { width: 60px; height: 1px; background: linear-gradient(to right, transparent, var(--accent)); }
+.hero-divider-line:last-child { background: linear-gradient(to left, transparent, var(--accent)); }
+.hero-divider-icon { color: var(--accent); font-size: 1.2rem; }
+.hero-desc {
+  font-size: 0.95rem; font-weight: 300; line-height: 1.8;
+  color: rgba(63, 219, 240, 0.8); max-width: 520px; margin: 0 auto 2.5rem;
+}
+.hero-cta {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  color: rgb(21, 26, 124); padding: 1rem 3rem;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  border: 2px solid var(--accent); cursor: pointer; text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); position: relative; overflow: hidden;
+}
+.hero-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--accent-light), var(--primary-light));
+  opacity: 0; transition: opacity 0.4s;
+}
+.hero-cta:hover::before { opacity: 1; }
+.hero-cta:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(238,155,0,0.36), inset 0 0 20px rgba(255,255,255,0.1); }
+.hero-cta span { position: relative; z-index: 1; }
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center;
+  margin-top: 3rem; padding-top: 2rem;
+  border-top: 1px solid rgba(238,155,0,0.15);
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; font-style: italic; color: var(--accent); line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(248,245,240,0.45); margin-top: 4px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-indicator span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(238,155,0,0.65); }
+.scroll-dot { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent); }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+/* ─── SECTIONS COMMON ─── */
+section { position: relative; }
+
+.section-tag {
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem; display: block;
+  font-weight: 600;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 300; font-style: italic;
+  line-height: 1.1; color: var(--text-main);
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in-delay-1 { transition-delay: 0.15s; }
+.fade-in-delay-2 { transition-delay: 0.3s; }
+.fade-in-delay-3 { transition-delay: 0.45s; }
+.fade-in-delay-4 { transition-delay: 0.6s; }
+
+/* ─── SECTION 2: TẠI SAO NÚI BÀ ĐEN ─── */
+
+#why {
+  padding: 8rem 4rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(238,155,0,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(10,147,150,0.1) 0%, transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f8f9fa 30%, rgba(238,155,0,0.02) 60%, rgba(10,147,150,0.03) 100%);
+  position: relative;
+}
+#why::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(90deg, rgba(238,155,0,0.02) 0, transparent 2px, transparent 4px, rgba(238,155,0,0.01) 6px),
+    repeating-linear-gradient(0deg, rgba(10,147,150,0.02) 0, transparent 2px, transparent 4px, rgba(10,147,150,0.01) 6px);
+  pointer-events: none;
+}
+.why-header { text-align: center; margin-bottom: 5rem; position: relative; z-index: 1; }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px;
+  max-width: 1300px; margin: 0 auto; position: relative; z-index: 1;
+}
+.why-card {
+  position: relative; padding: 3rem 2.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 2px solid rgba(238,155,0,0.1);
+  overflow: hidden; cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(5px);
+}
+.why-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(238,155,0,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.5s;
+}
+.why-card:hover::before { opacity: 1; }
+.why-card:hover {
+  border-color: rgba(238, 155, 0, 0.1);
+  box-shadow: 0 20px 60px rgba(238,155,0,0.12), inset 0 0 40px rgba(238,155,0,0.05);
+  transform: translateY(-8px);
+  background: rgba(0, 0, 0, 0.03);
+}
+.why-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; font-weight: 300; font-style: italic; line-height: 1;
+  color: rgba(0, 0, 0, 1); margin-bottom: 1.5rem;
+}
+.why-icon { width: 52px; height: 52px; margin-bottom: 1.5rem; }
+.why-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 400; font-style: italic;
+  color: var(--accent-pale); margin-bottom: 1rem; line-height: 1.3;
+  transition: color 0.3s ease;
+}
+.why-card:hover .why-card-title { color: var(--accent); }
+.why-card-desc {
+  font-size: 1rem; font-weight: 300; line-height: 1.8;
+  color: rgba(8, 8, 8, 1);
+}
+.why-card-tag {
+  display: inline-block; margin-top: 1.5rem;
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); opacity: 0; transform: translateX(-10px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 600;
+}
+.why-card:hover .why-card-tag { opacity: 1; transform: translateX(0); }
+
+/* ─── SECTION 3: TRẢI NGHIỆM ─── */
+#experiences {
+  padding: 8rem 0;
+  background:
+    radial-gradient(ellipse 100% 40% at 50% 0%, rgba(238,155,0,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 80% at 0% 100%, rgba(10,147,150,0.08) 0%, transparent 60%),
+    linear-gradient(to right, #ffffff 0%, rgba(238,155,0,0.01) 50%, #ffffff 100%),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 0%, rgba(10,147,150,0.02) 100%);
+  position: relative;
+}
+#experiences::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(238,155,0,0.03) 0%, transparent 20%),
+    radial-gradient(circle at 80% 80%, rgba(10,147,150,0.02) 0%, transparent 25%);
+  animation: driftPattern 20s ease-in-out infinite;
+  pointer-events: none;
+}
+.exp-header { padding: 0 4rem; margin-bottom: 3.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
+.exp-scroll-hint { font-size: 0.75rem; color: rgba(238,155,0,0.5); letter-spacing: 0.1em; }
+.exp-track-wrapper { overflow-x: auto; padding: 0.5rem 4rem 2rem; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; position: relative; z-index: 1; }
+.exp-track-wrapper::-webkit-scrollbar { height: 3px; }
+.exp-track-wrapper::-webkit-scrollbar-thumb { background: var(--accent); }
+.exp-track { display: flex; gap: 1.5rem; width: max-content; }
+.exp-card {
+  width: 300px; flex-shrink: 0;
+  background: rgba(255,255,255,0.02);
+  border: 2px solid rgba(238,155,0,0.1);
+  overflow: hidden; position: relative; cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+}
+.exp-card:hover {
+  border-color: rgba(238,155,0,0.4);
+  transform: translateY(-12px);
+  box-shadow: 0 30px 70px rgba(238,155,0,0.12), 0 0 30px rgba(238,155,0,0.08);
+  background: rgba(255,255,255,0.03);
+}
+.exp-card-art { width: 100%; height: 200px; display: block; position: relative; overflow: hidden; }
+.exp-card-art svg { width: 100%; height: 100%; transition: transform 0.6s ease; }
+.exp-card:hover .exp-card-art svg { transform: scale(1.06); }
+.exp-card-body { padding: 1.75rem; }
+.exp-card-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; font-weight: 600; }
+.exp-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; font-style: italic; color: var(--accent-pale); margin-bottom: 0.8rem; }
+.exp-card-desc { font-size: 0.82rem; font-weight: 300; line-height: 1.7; color: rgba(0, 0, 0, 0.5); }
+
+/* ─── SECTION 4: HÀNH TRÌNH TÂM LINH ─── */
+#spiritual {
+  padding: 10rem 4rem;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 50%, rgba(238,155,0,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(10,147,150,0.08) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 30%, rgba(238,155,0,0.02) 60%, rgba(10,147,150,0.03) 100%);
+  position: relative; overflow: hidden;
+}
+#spiritual::before {
+  content: ''; position: absolute;
+  top: 10%; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80%; background: linear-gradient(to bottom, transparent, rgba(238,155,0,0.15) 20%, rgba(238,155,0,0.15) 80%, transparent);
+}
+.spiritual-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center; }
+.spiritual-art { position: relative; }
+.spiritual-frame {
+  position: relative;
+  border: 2px solid rgba(238,155,0,0.25);
+  padding: 3px;
+  box-shadow: 0 10px 40px rgba(238,155,0,0.08);
+}
+.spiritual-frame::before {
+  content: ''; position: absolute;
+  inset: -12px; border: 1px solid rgba(238,155,0,0.12);
+  pointer-events: none;
+}
+.spiritual-frame::after {
+  content: ''; position: absolute;
+  inset: -24px; border: 1px solid rgba(238,155,0,0.06);
+  pointer-events: none;
+}
+.spiritual-art svg { width: 100%; height: auto; display: block; }
+.spiritual-content { }
+.spiritual-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300; font-style: italic;
+  line-height: 1.6; color: rgba(240,237,232,0.6);
+  border-left: 3px solid var(--accent);
+  padding-left: 1.5rem; margin: 2rem 0;
+}
+.spiritual-body { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: rgba(240,237,232,0.55); margin-bottom: 1.5rem; }
+.spiritual-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+.spiritual-feature {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1rem; border: 2px solid rgba(238,155,0,0.08);
+  transition: all 0.4s ease;
+  border-radius: 6px;
+  background: rgba(0,95,115,0.1);
+}
+.spiritual-feature:hover { border-color: rgba(238,155,0,0.25); background: rgba(0,95,115,0.08); transform: translateX(4px); }
+.sf-icon { width: 36px; height: 36px; flex-shrink: 0; }
+.sf-title { font-size: 0.85rem; font-weight: 600; color: var(--accent-pale); margin-bottom: 0.25rem; }
+.sf-desc { font-size: 0.8rem; font-weight: 300; color: rgba(0, 0, 0, 0.45); line-height: 1.6; }
+
+/* ─── SECTION 5: LỊCH TRÌNH ─── */
+#itinerary {
+  padding: 8rem 4rem;
+  background: linear-gradient(180deg, #0f1a0d 0%, #0a1008 100%);
+}
+.iti-header { text-align: center; margin-bottom: 4rem; }
+.tabs { display: flex; justify-content: center; gap: 0; margin-bottom: 3.5rem; border: 2px solid rgba(238,155,0,0.2); width: max-content; margin-left: auto; margin-right: auto; border-radius: 8px; }
+.tab-btn {
+  padding: 0.8rem 2.5rem;
+  font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: transparent; color: rgba(240,237,232,0.4);
+  border: none; cursor: pointer; transition: all 0.3s;
+  position: relative;
+}
+.tab-btn + .tab-btn { border-left: 2px solid rgba(238,155,0,0.2); }
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(238,155,0,0.1), rgba(10,147,150,0.05));
+  color: var(--accent);
+  font-weight: 600;
+}
+.tab-btn::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--accent), var(--secondary));
+  transform: scaleX(0); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover { color: var(--accent); }
+.tab-pane { display: none; max-width: 900px; margin: 0 auto; animation: tabFade 0.4s ease; }
+.tab-pane.active { display: block; }
+@keyframes tabFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.iti-timeline { position: relative; }
+.iti-timeline::before { content: ''; position: absolute; left: 1.5rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), rgba(238,155,0,0.1)); }
+.iti-item { display: flex; gap: 2.5rem; align-items: flex-start; margin-bottom: 2.5rem; padding-left: 1rem; }
+.iti-time {
+  flex-shrink: 0; width: 80px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--accent); padding-top: 0.25rem; text-align: right;
+}
+.iti-dot {
+  flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--accent); background: var(--primary-dark);
+  margin-top: 0.2rem; position: relative; z-index: 1;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 3px rgba(238,155,0,0.1);
+}
+.iti-item:hover .iti-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgba(238,155,0,0.15);
+  transform: scale(1.2);
+}
+.iti-body { flex: 1; }
+.iti-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; font-style: italic; color: var(--accent-pale); margin-bottom: 0.4rem; }
+.iti-desc { font-size: 0.83rem; font-weight: 300; line-height: 1.7; color: rgba(5, 5, 5, 0.45); }
+.iti-badge {
+  display: inline-block; margin-top: 0.5rem;
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  background: rgba(238,155,0,0.1); color: var(--accent);
+  padding: 0.35rem 0.8rem; border: 1px solid rgba(238,155,0,0.2);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ─── SECTION 6: VISITOR TIPS ─── */
+#tips {
+  padding: 8rem 4rem;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(238,155,0,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 70% at 100% 100%, rgba(10,147,150,0.1) 0%, transparent 70%),
+    linear-gradient(to bottom right, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(238,155,0,0.02) 100%);
+  position: relative;
+}
+#tips::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(45deg, rgba(238,155,0,0.02) 0, transparent 10px, transparent 20px, rgba(238,155,0,0.01) 30px);
+  pointer-events: none;
+}
+.tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 4rem auto 0; position: relative; z-index: 1; }
+.tip-card {
+  padding: 2.5rem 2rem;
+  background: rgba(255,255,255,0.02);
+  border: 2px solid rgba(238,155,0,0.12);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+}
+.tip-card:hover {
+  border-color: rgba(238,155,0,0.3);
+  box-shadow: 0 15px 50px rgba(238,155,0,0.08);
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.03);
+}
+.tip-icon { width: 44px; height: 44px; margin-bottom: 1.5rem; }
+.tip-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--accent-pale); margin-bottom: 1rem; font-weight: 600; font-style: italic; }
+.tip-items { list-style: none; }
+.tip-items li {
+  font-size: 0.82rem; font-weight: 300; line-height: 1.7;
+  color: rgba(240,237,232,0.5); padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(238,155,0,0.06);
+  display: flex; gap: 0.75rem; align-items: flex-start;
+}
+.tip-items li::before { content: '◆'; color: var(--accent); font-size: 0.4rem; margin-top: 0.45rem; flex-shrink: 0; }
+
+/* ─── SECTION 7: GALLERY ─── */
+#gallery {
+  padding: 8rem 4rem;
+  background:
+    radial-gradient(ellipse 110% 60% at 50% 50%, rgba(238,155,0,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 80% at 0% 0%, rgba(10,147,150,0.1) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%, rgba(238,155,0,0.02) 70%, rgba(10,147,150,0.02) 100%);
+  position: relative;
+}
+#gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(238,155,0,0.05) 0%, transparent 15%),
+    radial-gradient(circle at 75% 75%, rgba(10,147,150,0.05) 0%, transparent 15%);
+  animation: shimmer 15s ease-in-out infinite;
+  pointer-events: none;
+}
+.gallery-header { text-align: center; margin-bottom: 3rem; }
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 260px);
+  gap: 3px; max-width: 1300px; margin: 0 auto; position: relative; z-index: 1;
+}
+.gallery-item {
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(4) { grid-column: span 2; }
+.gallery-item:nth-child(7) { grid-column: span 2; }
+.gallery-item:nth-child(9) { grid-column: span 2; }
+.gallery-item svg { width: 100%; height: 100%; display: block; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gallery-item:hover svg { transform: scale(1.12); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(45,109,79,0.6) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: rgb(8, 8, 8);
+  transform: translateY(10px); opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 500;
+}
+.gallery-item:hover .gallery-caption { transform: translateY(0); opacity: 1; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 6rem 4rem 3rem;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(238,155,0,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 80% at 0% 100%, rgba(10,147,150,0.08) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 40%, rgba(238,155,0,0.02) 70%, rgba(10,147,150,0.02) 100%);
+  border-top: 1px solid rgba(238,155,0,0.15);
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(90deg, rgba(238,155,0,0.01) 0, transparent 2px, transparent 4px, rgba(238,155,0,0.005) 6px);
+  pointer-events: none;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 5rem; position: relative; z-index: 1; }
+.footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--accent-pale); margin-bottom: 1rem; }
+.footer-brand-name span { font-style: italic; color: var(--accent); }
+.footer-brand-desc { font-size: 0.83rem; font-weight: 300; line-height: 1.8; color: rgba(240,237,232,0.35); margin-bottom: 2rem; max-width: 280px; }
+.footer-social { display: flex; gap: 1rem; }
+.social-btn {
+  width: 38px; height: 38px; border: 2px solid rgba(238,155,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(238,155,0,0.6); font-size: 0.9rem; text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer;
+  border-radius: 4px;
+}
+.social-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(238,155,0,0.08); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(238,155,0,0.15); }
+.footer-col-title { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; font-weight: 600; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.75rem; }
+.footer-links a {
+  font-size: 0.83rem; font-weight: 300; color: rgba(240,237,232,0.4);
+  text-decoration: none; transition: all 0.3s ease; cursor: pointer;
+}
+.footer-links a:hover { color: var(--accent); font-weight: 500; }
+.footer-contact-item { display: flex; gap: 0.75rem; margin-bottom: 0.85rem; align-items: flex-start; }
+.contact-icon { color: var(--accent); margin-top: 0.1rem; font-size: 0.9rem; flex-shrink: 0; }
+.contact-text { font-size: 0.82rem; font-weight: 300; line-height: 1.5; color: rgba(240,237,232,0.4); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 2rem; border-top: 1px solid rgba(238,155,0,0.08);
+}
+.footer-copy { font-size: 0.75rem; color: rgba(240,237,232,0.2); letter-spacing: 0.05em; }
+.footer-map {
+  width: 100%; height: 200px; border: 1px solid rgba(238,155,0,0.15);
+  background: linear-gradient(135deg, #0d1a0d 0%, #0a1208 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 3rem; position: relative; overflow: hidden;
+}
+.footer-map svg { width: 100%; height: 100%; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 1024px) {
+  #nav { padding: 1.2rem 2rem; }
+  .nav-links { display: none; }
+  #why { padding: 6rem 2rem; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .spiritual-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .gallery-item:nth-child(7) { grid-column: span 1; }
+  .gallery-item:nth-child(9) { grid-column: span 1; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  #hero { padding: 0 2rem; }
+  .hero-stats { gap: 1.5rem; }
+  #itinerary, #tips, #gallery, #spiritual, footer { padding: 6rem 2rem; }
+  .exp-header { padding: 0 2rem; }
+  .exp-track-wrapper { padding: 0.5rem 2rem 2rem; }
+}
+@media (max-width: 640px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-mosaic { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(1) { grid-column: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .tabs { flex-direction: column; width: 100%; }
+  .tab-btn + .tab-btn { border-left: none; border-top: 2px solid rgba(238,155,0,0.2); }
+}
+
+/* ─── ADVANCED ANIMATIONS ─── */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(238,155,0,0.7); }
+  50% { box-shadow: 0 0 0 12px rgba(238,155,0,0); }
+}
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+@keyframes floatSmooth {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotate(-10deg) scale(0.8); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes expandWidth {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes driftPattern {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(15px, 10px); }
+}
+@keyframes shimmerFloat {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.3; }
+}
+
+/* Apply animations to interactive elements */
+.why-card { animation: slideInUp 0.6s ease-out forwards; }
+.why-card:nth-child(1) { animation-delay: 0.1s; }
+.why-card:nth-child(2) { animation-delay: 0.2s; }
+.why-card:nth-child(3) { animation-delay: 0.3s; }
+.why-card:nth-child(4) { animation-delay: 0.4s; }
+
+.exp-card { animation: slideInUp 0.7s ease-out forwards; opacity: 0; }
+.exp-card:nth-child(1) { animation-delay: 0.1s; }
+.exp-card:nth-child(2) { animation-delay: 0.25s; }
+.exp-card:nth-child(3) { animation-delay: 0.4s; }
+.exp-card:nth-child(4) { animation-delay: 0.55s; }
+.exp-card:nth-child(5) { animation-delay: 0.7s; }
+.exp-card:nth-child(6) { animation-delay: 0.85s; }
+
+.stat { animation: rotateIn 0.8s ease-out forwards; opacity: 0; }
+.stat:nth-child(1) { animation-delay: 0.3s; }
+.stat:nth-child(2) { animation-delay: 0.5s; }
+.stat:nth-child(3) { animation-delay: 0.7s; }
+.stat:nth-child(4) { animation-delay: 0.9s; }
+
+/* Glow effect on hover for buttons */
+.nav-cta:hover, .hero-cta:hover {
+  animation: pulseGlow 0.6s ease-out;
+}
+
+/* Smooth floating animation for decorative elements */
+.lantern {
+  animation: floatUp linear infinite, floatSmooth 4s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="nav">
+  <div class="nav-logo">Núi Bà <span>Đen</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Điểm Nổi Bật</a></li>
+    <li><a href="#experiences">Trải Nghiệm</a></li>
+    <li><a href="#spiritual">Tâm Linh</a></li>
+    <li><a href="#itinerary">Lịch Trình</a></li>
+    <li><a href="#tips">Thông Tin</a></li>
+  </ul>
+  <button class="nav-cta">Đặt Tour</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-sky"></div>
+  <div class="hero-stars"></div>
+
+  <!-- Mountain silhouette SVG -->
+  <div class="hero-mountain">
+    <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mtn-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a9396"/>
+          <stop offset="60%" stop-color="#005f73"/>
+          <stop offset="100%" stop-color="#003f4d"/>
+        </linearGradient>
+        <linearGradient id="mtn-peak" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a9396"/>
+          <stop offset="100%" stop-color="#0a9396"/>
+        </linearGradient>
+        <linearGradient id="temple-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a342f"/>
+          <stop offset="100%" stop-color="#1a1408"/>
+        </linearGradient>
+        <filter id="mist-blur">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+        <linearGradient id="fore-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a9396"/>
+          <stop offset="100%" stop-color="#005f73"/>
+        </linearGradient>
+      </defs>
+      <!-- Back hills -->
+      <path d="M0,500 Q100,350 200,380 Q350,250 500,300 Q600,200 720,160 Q840,200 960,300 Q1100,250 1200,380 Q1300,350 1440,500 L1440,600 L0,600Z" fill="#0a9396" opacity="0.6"/>
+      <!-- Main mountain -->
+      <path d="M200,600 Q350,420 480,350 Q560,290 620,200 Q680,120 720,80 Q760,120 800,200 Q860,290 920,350 Q1050,420 1200,550 Q1280,580 1440,600 L0,600Z" fill="url(#mtn-grad)"/>
+      <!-- Bright ridge highlight -->
+      <path d="M580,230 Q650,140 720,80 Q790,140 860,230 Q800,180 720,110 Q640,180 580,230Z" fill="url(#mtn-peak)" opacity="0.7"/>
+      <!-- Clouds/mist around peak -->
+      <ellipse cx="720" cy="180" rx="120" ry="35" fill="rgba(165,214,208,0.1)" filter="url(#mist-blur)"/>
+      <ellipse cx="580" cy="280" rx="90" ry="25" fill="rgba(165,214,208,0.08)" filter="url(#mist-blur)"/>
+      <ellipse cx="870" cy="280" rx="90" ry="25" fill="rgba(165,214,208,0.08)" filter="url(#mist-blur)"/>
+      <!-- Temple on summit -->
+      <g transform="translate(690,55)" fill="url(#temple-grad)">
+        <rect x="0" y="60" width="60" height="50"/>
+        <polygon points="0,60 30,35 60,60"/>
+        <rect x="8" y="45" width="44" height="18"/>
+        <polygon points="8,45 30,25 52,45"/>
+        <rect x="15" y="32" width="30" height="16"/>
+        <polygon points="15,32 30,16 45,32"/>
+        <rect x="20" y="18" width="20" height="16"/>
+        <polygon points="20,18 30,5 40,18"/>
+        <line x1="30" y1="5" x2="30" y2="-5" stroke="url(#temple-grad)" stroke-width="2"/>
+        <!-- Windows -->
+        <rect x="10" y="80" width="8" height="12" fill="rgba(238,155,0,0.3)"/>
+        <rect x="42" y="80" width="8" height="12" fill="rgba(238,155,0,0.3)"/>
+        <rect x="24" y="82" width="12" height="10" fill="rgba(238,155,0,0.2)"/>
+        <!-- Steps -->
+        <rect x="-5" y="110" width="70" height="5"/>
+        <rect x="-10" y="115" width="80" height="5"/>
+      </g>
+      <!-- Trees on slope -->
+      <g fill="#0a9396" opacity="0.8">
+        <polygon points="420,490 435,450 450,490"/>
+        <polygon points="415,500 435,455 455,500"/>
+        <polygon points="470,480 485,445 500,480"/>
+        <polygon points="930,490 945,455 960,490"/>
+        <polygon points="940,500 955,460 970,500"/>
+        <polygon points="980,475 995,440 1010,475"/>
+        <polygon points="350,520 368,475 386,520"/>
+        <polygon points="1060,510 1078,468 1096,510"/>
+        <polygon points="490,510 508,468 526,510"/>
+        <polygon points="900,508 918,465 936,508"/>
+      </g>
+      <!-- Foreground silhouette -->
+      <path d="M0,550 Q200,480 400,510 Q600,490 720,520 Q840,490 1040,510 Q1240,480 1440,550 L1440,600 L0,600Z" fill="url(#fore-grad)"/>
+      <!-- Foreground trees -->
+      <g fill="#0a9396">
+        <polygon points="80,600 100,540 120,600"/>
+        <polygon points="160,600 185,530 210,600"/>
+        <polygon points="100,600 125,555 150,600"/>
+        <polygon points="1280,600 1305,535 1330,600"/>
+        <polygon points="1340,600 1360,545 1380,600"/>
+        <polygon points="1300,600 1325,550 1350,600"/>
+        <polygon points="650,600 670,555 690,600"/>
+        <polygon points="750,600 770,555 790,600"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Mist layers -->
+  <div class="mist-layer mist-1"></div>
+  <div class="mist-layer mist-2"></div>
+  <div class="mist-layer mist-3"></div>
+  <div class="mist-layer mist-4"></div>
+  <div class="hero-glow"></div>
+
+  <!-- Lanterns container -->
+  <div class="lanterns" id="lanterns"></div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Núi Bà Đen
+      <em>Nóc Nhà Nam Bộ</em>
+    </h1>
+    <p class="hero-sub-title">Linh thiêng — Hùng vĩ — Huyền bí</p>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-icon">✦</div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-desc">Ngọn núi linh thiêng bậc nhất miền Nam, nơi mây trời gặp gỡ đất phật, nơi hàng triệu tấm lòng thành kính hướng về trong mỗi mùa xuân về.</p>
+    <a href="#why" class="hero-cta"><span>Khám Phá Ngay ↓</span></a>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">986m</div>
+        <div class="hero-stat-label">Độ Cao</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">~100km</div>
+        <div class="hero-stat-label">Từ TP.HCM</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3 Triệu+</div>
+        <div class="hero-stat-label">Du Khách/Năm</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">1.293m</div>
+        <div class="hero-stat-label">Cáp Treo 3 Dây</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Cuộn xuống</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ═══ TẠI SAO NÚI BÀ ĐEN ═══ -->
+<section id="why">
+  <div class="why-header fade-in">
+    <span class="section-tag">— Điểm Đến Đặc Biệt</span>
+    <h2 class="section-title">Tại Sao Chọn<br><em>Núi Bà Đen?</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in fade-in-delay-1">
+      <div class="why-card-num">01</div>
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="26" cy="26" r="24" stroke="#ee9b00" stroke-width="0.8" opacity="0.4"/>
+        <path d="M26 8 L26 6M26 46 L26 44M8 26 L6 26M46 26 L44 26" stroke="#ee9b00" stroke-width="1" stroke-linecap="round"/>
+        <path d="M18 26 Q22 14 26 8 Q30 14 34 26 Q30 20 26 16 Q22 20 18 26Z" fill="#ee9b00" opacity="0.6"/>
+        <path d="M16 30 Q26 22 36 30" stroke="#ee9b00" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <circle cx="26" cy="26" r="4" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.1)"/>
+      </svg>
+      <h3 class="why-card-title">Cáp Treo Cao Nhất Đông Nam Á</h3>
+      <p class="why-card-desc">Hệ thống cáp treo 3 dây cabin dài nhất Đông Nam Á với 1.293m, đưa bạn lên đỉnh núi trong hành trình ngắm mây trời huyền ảo.</p>
+      <span class="why-card-tag">Sun World Tây Ninh →</span>
+    </div>
+    <div class="why-card fade-in fade-in-delay-2">
+      <div class="why-card-num">02</div>
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 6 L30 18 L44 18 L33 26 L37 38 L26 30 L15 38 L19 26 L8 18 L22 18Z" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.08)"/>
+        <path d="M26 6 L26 30" stroke="#ee9b00" stroke-width="0.5" opacity="0.4"/>
+      </svg>
+      <h3 class="why-card-title">Chùa Bà Linh Thiêng</h3>
+      <p class="why-card-desc">Điện Bà – ngôi chùa thiêng nhất Nam Bộ thờ Linh Sơn Thánh Mẫu, điểm hành hương của hàng triệu phật tử mỗi năm kể từ thế kỷ XVII.</p>
+      <span class="why-card-tag">Hành Hương Tâm Linh →</span>
+    </div>
+    <div class="why-card fade-in fade-in-delay-3">
+      <div class="why-card-num">03</div>
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 38 Q12 28 18 32 Q22 20 26 16 Q30 20 34 32 Q40 28 44 38" stroke="#ee9b00" stroke-width="0.8" fill="none"/>
+        <path d="M6 42 Q26 30 46 42" stroke="#ee9b00" stroke-width="0.6" fill="none" opacity="0.5"/>
+        <circle cx="26" cy="14" r="4" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.08)"/>
+        <path d="M22 44 L26 38 L30 44" stroke="#ee9b00" stroke-width="0.8" fill="none"/>
+      </svg>
+      <h3 class="why-card-title">Thiên Nhiên Hùng Vĩ</h3>
+      <p class="why-card-desc">Hệ sinh thái rừng nhiệt đới nguyên sinh với hang động bí ẩn, thác nước trong lành, và vô số loài động thực vật quý hiếm của vùng Đông Nam Bộ.</p>
+      <span class="why-card-tag">Khám Phá Rừng →</span>
+    </div>
+    <div class="why-card fade-in fade-in-delay-4">
+      <div class="why-card-num">04</div>
+      <svg class="why-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="26" cy="26" rx="18" ry="20" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.04)"/>
+        <path d="M18 20 Q26 10 34 20" stroke="#ee9b00" stroke-width="0.6" fill="none"/>
+        <path d="M14 26 Q26 14 38 26" stroke="#ee9b00" stroke-width="0.6" fill="none" opacity="0.6"/>
+        <circle cx="26" cy="30" r="5" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.1)"/>
+        <path d="M26 25 L26 10" stroke="#ee9b00" stroke-width="0.5" opacity="0.5"/>
+      </svg>
+      <h3 class="why-card-title">Lễ Hội Xuân Truyền Thống</h3>
+      <p class="why-card-desc">Lễ Hội Xuân Núi Bà Đen diễn ra từ mùng 4 đến 6 tháng Giêng âm lịch – một trong những lễ hội lớn nhất và linh thiêng nhất vùng Nam Bộ.</p>
+      <span class="why-card-tag">Lịch Lễ Hội →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRẢI NGHIỆM ═══ -->
+<section id="experiences">
+  <div class="exp-header">
+    <div class="fade-in">
+      <span class="section-tag">— Sun World Tây Ninh</span>
+      <h2 class="section-title">Trải Nghiệm<br><em>Đỉnh Núi</em></h2>
+    </div>
+    <span class="exp-scroll-hint fade-in">← Vuốt để xem thêm →</span>
+  </div>
+  <div class="exp-track-wrapper">
+    <div class="exp-track">
+      <!-- Card 1 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cr-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0a1a10"/>
+                <stop offset="100%" stop-color="#1a3020"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="200" fill="url(#cr-sky)"/>
+            <!-- Mountains -->
+            <path d="M0,160 Q50,100 100,120 Q150,60 180,40 Q210,60 240,120 Q280,100 300,130 L300,200 L0,200Z" fill="#0d2010"/>
+            <path d="M0,180 Q80,150 150,160 Q220,150 300,175 L300,200 L0,200Z" fill="#0a1808"/>
+            <!-- Cable car towers -->
+            <rect x="60" y="100" width="4" height="60" fill="#1a2a15"/>
+            <rect x="58" y="96" width="8" height="8" fill="#1a2a15"/>
+            <rect x="200" y="80" width="4" height="80" fill="#1a2a15"/>
+            <rect x="198" y="76" width="8" height="8" fill="#1a2a15"/>
+            <!-- Cable lines -->
+            <line x1="62" y1="100" x2="202" y2="84" stroke="#2a3a25" stroke-width="1.5"/>
+            <line x1="62" y1="108" x2="202" y2="92" stroke="#2a3a25" stroke-width="1"/>
+            <!-- Cable car cabin -->
+            <rect x="118" y="93" width="18" height="12" rx="2" fill="#ee9b00" opacity="0.8"/>
+            <rect x="120" y="95" width="5" height="8" fill="rgba(240,237,232,0.3)" rx="1"/>
+            <rect x="127" y="95" width="5" height="8" fill="rgba(240,237,232,0.3)" rx="1"/>
+            <!-- Mist -->
+            <ellipse cx="150" cy="145" rx="100" ry="20" fill="rgba(200,197,188,0.12)" filter="blur(8px)"/>
+            <!-- Gold shimmer -->
+            <ellipse cx="180" cy="50" rx="30" ry="15" fill="rgba(238,155,0,0.15)" filter="blur(5px)"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Sun World · Flagship</div>
+          <h3 class="exp-card-title">Cáp Treo 3 Dây</h3>
+          <p class="exp-card-desc">Hệ thống cáp treo 3 dây cabin dài nhất Đông Nam Á, đưa bạn vượt 1.293m lên đỉnh núi trong khung cảnh mây mù huyền ảo.</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#0d1a0d"/>
+            <!-- Forest path -->
+            <path d="M0,200 Q50,160 100,150 Q150,140 200,155 Q250,160 300,200Z" fill="#0a1208"/>
+            <!-- Trees -->
+            <g fill="#0f1e0d">
+              <polygon points="30,160 55,100 80,160"/>
+              <polygon points="20,165 55,95 90,165"/>
+              <polygon points="200,155 225,100 250,155"/>
+              <polygon points="190,160 225,95 260,160"/>
+              <polygon points="110,165 130,120 150,165"/>
+            </g>
+            <!-- Hiker -->
+            <g stroke="#ee9b00" stroke-width="1.2" fill="none">
+              <circle cx="155" cy="130" r="5" fill="rgba(238,155,0,0.3)"/>
+              <line x1="155" y1="135" x2="155" y2="150"/>
+              <line x1="155" y1="140" x2="148" y2="147"/>
+              <line x1="155" y1="140" x2="162" y2="147"/>
+              <line x1="155" y1="150" x2="150" y2="160"/>
+              <line x1="155" y1="150" x2="160" y2="160"/>
+            </g>
+            <!-- Trail -->
+            <path d="M120,200 Q140,170 155,150 Q170,170 185,200" stroke="rgba(238,155,0,0.2)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+            <!-- Sunlight -->
+            <ellipse cx="150" cy="90" rx="40" ry="20" fill="rgba(238,155,0,0.1)" filter="blur(8px)"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Khám Phá · Thiên Nhiên</div>
+          <h3 class="exp-card-title">Trekking Leo Núi</h3>
+          <p class="exp-card-desc">Chinh phục Núi Bà Đen qua các cung đường mòn xuyên rừng nguyên sinh, khám phá hang động và thác nước ẩn giữa lòng núi.</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fire-glow" cx="50%" cy="80%" r="50%">
+                <stop offset="0%" stop-color="rgba(200,100,30,0.4)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="#080e08"/>
+            <rect width="300" height="200" fill="url(#fire-glow)"/>
+            <!-- Stars -->
+            <g fill="white" opacity="0.6">
+              <circle cx="40" cy="25" r="0.8"/><circle cx="90" cy="15" r="1"/><circle cx="170" cy="30" r="0.7"/><circle cx="240" cy="12" r="1.1"/><circle cx="290" cy="28" r="0.8"/><circle cx="130" cy="8" r="0.9"/><circle cx="200" cy="22" r="0.7"/>
+            </g>
+            <!-- Mountains background -->
+            <path d="M0,130 Q80,70 160,90 Q240,60 300,100 L300,200 L0,200Z" fill="#0a1008"/>
+            <!-- Tents -->
+            <g fill="#0d1a0d" stroke="rgba(238,155,0,0.3)" stroke-width="0.5">
+              <polygon points="100,160 130,120 160,160"/>
+              <polygon points="160,165 185,130 210,165"/>
+            </g>
+            <!-- Campfire -->
+            <g transform="translate(135,155)">
+              <ellipse cx="0" cy="8" rx="12" ry="4" fill="rgba(200,80,20,0.4)"/>
+              <path d="M-4,8 L0,-5 L4,8" fill="rgba(200,120,30,0.8)"/>
+              <path d="M-2,8 L1,-2 L3,8" fill="rgba(240,160,40,0.7)"/>
+              <path d="M0,6 L2,0 L4,6" fill="rgba(255,200,60,0.6)"/>
+            </g>
+            <!-- Milky way suggestion -->
+            <path d="M0,50 Q150,30 300,55" stroke="rgba(200,197,188,0.06)" stroke-width="20" fill="none" filter="blur(6px)"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Trải Nghiệm · Đêm Núi</div>
+          <h3 class="exp-card-title">Cắm Trại Dưới Sao</h3>
+          <p class="exp-card-desc">Đêm nằm nghe tiếng rừng khuya, ngắm dải Ngân Hà trải rộng trên nóc nhà Nam Bộ — trải nghiệm một lần nhớ mãi.</p>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="incense-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(238,155,0,0.15)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="#0d0a08"/>
+            <rect width="300" height="200" fill="url(#incense-glow)"/>
+            <!-- Temple structure -->
+            <rect x="80" y="80" width="140" height="120" fill="#0f0c08"/>
+            <polygon points="70,80 150,30 230,80" fill="#140e0a"/>
+            <rect x="95" y="55" width="110" height="30" fill="#120c08"/>
+            <polygon points="85,55 150,20 215,55" fill="#180e0a"/>
+            <!-- Roof curves -->
+            <path d="M70,80 Q150,70 230,80" stroke="#ee9b00" stroke-width="0.5" fill="none" opacity="0.3"/>
+            <path d="M85,55 Q150,46 215,55" stroke="#ee9b00" stroke-width="0.5" fill="none" opacity="0.3"/>
+            <!-- Door -->
+            <rect x="130" y="140" width="40" height="60" fill="#1a1008" rx="2"/>
+            <rect x="133" y="143" width="15" height="30" fill="rgba(238,155,0,0.1)" rx="1"/>
+            <rect x="152" y="143" width="15" height="30" fill="rgba(238,155,0,0.1)" rx="1"/>
+            <!-- Lanterns -->
+            <g fill="rgba(238,155,0,0.7)">
+              <ellipse cx="120" cy="110" rx="6" ry="9"/>
+              <ellipse cx="180" cy="110" rx="6" ry="9"/>
+            </g>
+            <!-- Incense smoke -->
+            <path d="M148,140 Q145,120 148,105 Q151,90 148,75" stroke="rgba(200,197,188,0.25)" stroke-width="1.5" fill="none"/>
+            <path d="M152,140 Q155,120 152,105 Q149,90 152,75" stroke="rgba(200,197,188,0.2)" stroke-width="1.5" fill="none"/>
+            <!-- Steps -->
+            <rect x="110" y="195" width="80" height="5" fill="#120e0a"/>
+            <rect x="100" y="190" width="100" height="5" fill="#100c08"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Tâm Linh · Linh Thiêng</div>
+          <h3 class="exp-card-title">Chiêm Bái Chùa Bà</h3>
+          <p class="exp-card-desc">Hành hương lên Điện Bà thiêng liêng, thắp hương cầu nguyện Linh Sơn Thánh Mẫu trong không gian trầm mặc giữa mây núi bao phủ.</p>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#0d1a0d"/>
+            <!-- Vegetation -->
+            <path d="M0,140 Q60,100 120,120 Q180,100 240,120 Q270,110 300,130 L300,200 L0,200Z" fill="#0a1508"/>
+            <!-- Animal shapes -->
+            <!-- Elephant silhouette -->
+            <g fill="#0f2010">
+              <ellipse cx="150" cy="145" rx="35" ry="25"/>
+              <circle cx="175" cy="130" r="18"/>
+              <path d="M165,148 Q175,168 168,178 Q162,172 162,165 Q158,175 152,178 Q148,168 150,158"/>
+              <path d="M185,130 Q200,125 198,138 Q192,142 185,138"/>
+              <!-- Legs -->
+              <rect x="120" y="162" width="8" height="20" rx="3"/>
+              <rect x="132" y="162" width="8" height="20" rx="3"/>
+              <rect x="155" y="162" width="8" height="20" rx="3"/>
+              <rect x="167" y="162" width="8" height="20" rx="3"/>
+            </g>
+            <!-- Birds -->
+            <g stroke="rgba(238,155,0,0.5)" stroke-width="1" fill="none">
+              <path d="M60,60 Q65,55 70,60"/>
+              <path d="M75,50 Q80,44 85,50"/>
+              <path d="M240,45 Q245,39 250,45"/>
+            </g>
+            <!-- Sun/glow -->
+            <ellipse cx="150" cy="80" rx="25" ry="15" fill="rgba(238,155,0,0.12)" filter="blur(6px)"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Giải Trí · Gia Đình</div>
+          <h3 class="exp-card-title">Vườn Thú & Thiên Nhiên</h3>
+          <p class="exp-card-desc">Khu vực vườn thú và công viên thiên nhiên với các loài động vật bản địa, không gian lý tưởng cho gia đình và trẻ em.</p>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="exp-card">
+        <div class="exp-card-art">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#0a0e10"/>
+            <!-- Roller coaster / amusement -->
+            <path d="M20,160 Q40,120 60,140 Q80,100 110,120 Q130,80 150,100 Q170,80 190,120 Q220,100 240,140 Q260,120 280,150" stroke="#ee9b00" stroke-width="2" fill="none" opacity="0.6"/>
+            <!-- Ferris wheel -->
+            <g transform="translate(150,100)">
+              <circle cx="0" cy="0" r="45" stroke="rgba(238,155,0,0.3)" stroke-width="1.5" fill="none"/>
+              <line x1="0" y1="-45" x2="0" y2="45" stroke="rgba(238,155,0,0.2)" stroke-width="0.8"/>
+              <line x1="-45" y1="0" x2="45" y2="0" stroke="rgba(238,155,0,0.2)" stroke-width="0.8"/>
+              <line x1="-32" y1="-32" x2="32" y2="32" stroke="rgba(238,155,0,0.2)" stroke-width="0.8"/>
+              <line x1="32" y1="-32" x2="-32" y2="32" stroke="rgba(238,155,0,0.2)" stroke-width="0.8"/>
+              <circle cx="0" cy="0" r="6" fill="#1a2a1a" stroke="rgba(238,155,0,0.4)" stroke-width="1"/>
+              <!-- Gondolas -->
+              <rect x="-6" y="-52" width="12" height="10" rx="2" fill="rgba(238,155,0,0.5)"/>
+              <rect x="42" y="-8" width="12" height="10" rx="2" fill="rgba(238,155,0,0.4)"/>
+              <rect x="-54" y="-8" width="12" height="10" rx="2" fill="rgba(238,155,0,0.4)"/>
+            </g>
+            <!-- Ground -->
+            <rect x="0" y="175" width="300" height="25" fill="#0d1a0d"/>
+            <line x1="150" y1="145" x2="150" y2="175" stroke="rgba(238,155,0,0.3)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Sun World · Vui Chơi</div>
+          <h3 class="exp-card-title">Khu Giải Trí Sun World</h3>
+          <p class="exp-card-desc">Phức hợp giải trí Sun World Tây Ninh với các trò chơi hiện đại, sân khấu nghệ thuật và khu vui chơi đẳng cấp quốc tế.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HÀNH TRÌNH TÂM LINH ═══ -->
+<section id="spiritual">
+  <div class="spiritual-inner">
+    <div class="spiritual-art fade-in">
+      <div class="spiritual-frame">
+        <svg viewBox="0 0 480 600" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sp-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#070d06"/>
+              <stop offset="40%" stop-color="#0d1a0d"/>
+              <stop offset="100%" stop-color="#0a1208"/>
+            </linearGradient>
+            <radialGradient id="sp-glow" cx="50%" cy="40%" r="40%">
+              <stop offset="0%" stop-color="rgba(238,155,0,0.12)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <radialGradient id="sp-temple-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(139,26,26,0.15)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="600" fill="url(#sp-bg)"/>
+          <rect width="480" height="600" fill="url(#sp-glow)"/>
+          <!-- Stars -->
+          <g fill="white">
+            <circle cx="60" cy="40" r="1" opacity="0.7"/><circle cx="140" cy="25" r="0.8" opacity="0.6"/><circle cx="220" cy="50" r="1.2" opacity="0.8"/><circle cx="310" cy="20" r="0.9" opacity="0.7"/><circle cx="400" cy="45" r="1" opacity="0.6"/><circle cx="440" cy="15" r="1.1" opacity="0.7"/><circle cx="30" cy="80" r="0.8" opacity="0.5"/><circle cx="180" cy="75" r="0.7" opacity="0.6"/><circle cx="350" cy="65" r="1" opacity="0.7"/>
+          </g>
+          <!-- Moon -->
+          <circle cx="380" cy="70" r="32" fill="#ee9b00" opacity="0.7"/>
+          <circle cx="368" cy="62" r="22" fill="#0d1a0d" opacity="0.5"/>
+          <!-- Mountain silhouette -->
+          <path d="M0,350 Q80,220 160,260 Q240,150 290,90 Q340,150 390,260 Q440,220 480,300 L480,600 L0,600Z" fill="#0f1a0e"/>
+          <!-- Temple complex -->
+          <g transform="translate(200,65)">
+            <!-- Main hall -->
+            <rect x="20" y="140" width="120" height="100" fill="#100e0a"/>
+            <!-- Main roof tier 1 -->
+            <path d="M10,140 Q80,125 150,140" stroke="#ee9b00" stroke-width="0.6" fill="#140c08"/>
+            <polygon points="10,140 80,110 150,140" fill="#140c08"/>
+            <!-- Main roof tier 2 -->
+            <polygon points="25,112 80,88 135,112" fill="#120a06"/>
+            <!-- Main roof tier 3 -->
+            <polygon points="40,90 80,68 120,90" fill="#100808"/>
+            <!-- Spire -->
+            <line x1="80" y1="68" x2="80" y2="50" stroke="#ee9b00" stroke-width="2"/>
+            <polygon points="74,55 80,40 86,55" fill="#ee9b00" opacity="0.6"/>
+            <!-- Side buildings -->
+            <rect x="-20" y="175" width="45" height="65" fill="#0e0c08"/>
+            <polygon points="-25,175 2,155 25,175" fill="#120a06"/>
+            <rect x="135" y="175" width="45" height="65" fill="#0e0c08"/>
+            <polygon points="130,175 157,155 180,175" fill="#120a06"/>
+            <!-- Steps -->
+            <rect x="55" y="237" width="50" height="6" fill="#120e0a"/>
+            <rect x="45" y="243" width="70" height="6" fill="#100c08"/>
+            <rect x="30" y="249" width="100" height="6" fill="#0e0a06"/>
+            <!-- Lanterns -->
+            <ellipse cx="35" cy="165" rx="7" ry="11" fill="#ee9b00" opacity="0.75"/>
+            <ellipse cx="125" cy="165" rx="7" ry="11" fill="#ee9b00" opacity="0.75"/>
+            <!-- Pillars -->
+            <rect x="30" y="180" width="8" height="60" fill="#0c0a06"/>
+            <rect x="122" y="180" width="8" height="60" fill="#0c0a06"/>
+            <!-- Door -->
+            <rect x="65" y="200" width="30" height="40" fill="#1a1208"/>
+            <rect x="68" y="202" width="10" height="22" fill="rgba(238,155,0,0.15)" rx="1"/>
+            <rect x="82" y="202" width="10" height="22" fill="rgba(238,155,0,0.15)" rx="1"/>
+          </g>
+          <!-- Incense smoke wisps -->
+          <path d="M238,205 Q234,185 238,168 Q242,152 238,135" stroke="rgba(200,197,188,0.2)" stroke-width="1.5" fill="none"/>
+          <path d="M242,205 Q246,185 242,168 Q238,152 242,135" stroke="rgba(200,197,188,0.15)" stroke-width="1.5" fill="none"/>
+          <!-- Pilgrims path -->
+          <path d="M150,600 Q200,500 240,420 Q280,500 330,600" stroke="rgba(238,155,0,0.15)" stroke-width="2" fill="none" stroke-dasharray="6,6"/>
+          <!-- Misty atmosphere -->
+          <rect x="0" y="380" width="480" height="100" fill="rgba(200,197,188,0.05)" filter="blur(15px) brightness(1)"/>
+          <ellipse cx="240" cy="380" rx="200" ry="30" fill="rgba(200,197,188,0.07)" filter="blur(12px)"/>
+          <!-- Lotus in foreground -->
+          <g transform="translate(240,560)" fill="none" stroke="rgba(238,155,0,0.3)" stroke-width="1">
+            <ellipse cx="0" cy="0" rx="25" ry="8"/>
+            <path d="M-15,-5 Q0,-25 15,-5"/>
+            <path d="M-20,-2 Q-5,-20 0,-5"/>
+            <path d="M20,-2 Q5,-20 0,-5"/>
+            <path d="M-22,2 Q-10,-15 0,-2"/>
+            <path d="M22,2 Q10,-15 0,-2"/>
+          </g>
+          <!-- Gold overlay at top -->
+          <rect width="480" height="80" fill="url(#sp-bg)" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="spiritual-content fade-in fade-in-delay-2">
+      <span class="section-tag">— Hành Hương Tâm Linh</span>
+      <h2 class="section-title">Hành Trình<br><em>Tâm Linh</em></h2>
+      <blockquote class="spiritual-quote">
+        "Đến Núi Bà Đen không chỉ là chuyến đi — đó là cuộc hành trình trở về với cội nguồn tâm linh sâu thẳm nhất của lòng người Việt."
+      </blockquote>
+      <p class="spiritual-body">Được mệnh danh là ngọn núi thiêng nhất Nam Bộ, Núi Bà Đen gắn liền với truyền thuyết về Bà Đen — Linh Sơn Thánh Mẫu, người con gái chung thủy đã hóa thánh trên đỉnh núi này từ nhiều thế kỷ trước.</p>
+      <p class="spiritual-body">Mỗi năm, vào dịp Tết Nguyên Đán và đặc biệt là Lễ Hội Xuân từ mùng 4 đến 6 tháng Giêng âm lịch, hàng triệu phật tử và du khách thập phương về đây thắp hương, cầu nguyện cho một năm bình an, thịnh vượng.</p>
+      <div class="spiritual-features">
+        <div class="spiritual-feature">
+          <svg class="sf-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="rgba(238,155,0,0.3)" stroke-width="0.8"/>
+            <path d="M18 6 C18 6 10 14 10 20 C10 24 13.6 27 18 27 C22.4 27 26 24 26 20 C26 14 18 6 18 6Z" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.08)"/>
+            <path d="M14 22 Q18 18 22 22" stroke="#ee9b00" stroke-width="0.8" fill="none" opacity="0.6"/>
+          </svg>
+          <div>
+            <div class="sf-title">Điện Bà — Linh Sơn Thánh Mẫu</div>
+            <div class="sf-desc">Ngôi điện thờ linh thiêng nhất, nằm trong hang núi tự nhiên ở độ cao 380m, được bảo vệ bởi đá núi hàng trăm năm.</div>
+          </div>
+        </div>
+        <div class="spiritual-feature">
+          <svg class="sf-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,4 22,14 33,14 24,20 27,31 18,25 9,31 12,20 3,14 14,14" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.06)"/>
+          </svg>
+          <div>
+            <div class="sf-title">Lễ Hội Xuân Núi Bà — Tháng Giêng</div>
+            <div class="sf-desc">Lễ hội truyền thống lớn nhất Nam Bộ, diễn ra suốt tháng Giêng âm lịch với các nghi lễ dân gian, văn hoá đặc sắc.</div>
+          </div>
+        </div>
+        <div class="spiritual-feature">
+          <svg class="sf-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 28 Q12 15 18 8 Q24 15 28 28" stroke="#ee9b00" stroke-width="0.8" fill="none"/>
+            <path d="M6 32 Q18 24 30 32" stroke="#ee9b00" stroke-width="0.6" fill="none" opacity="0.5"/>
+            <circle cx="18" cy="6" r="3" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.1)"/>
+          </svg>
+          <div>
+            <div class="sf-title">Hệ Thống Hang Động & Chùa Chiền</div>
+            <div class="sf-desc">Hơn 20 điểm thờ tự, hang động tự nhiên và chùa chiền trải dọc theo sườn núi từ chân lên đỉnh.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LỊCH TRÌNH ═══ -->
+<section id="itinerary">
+  <div class="iti-header fade-in">
+    <span class="section-tag">— Gợi Ý Khám Phá</span>
+    <h2 class="section-title">Lịch Trình<br><em>Gợi Ý</em></h2>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('day1')">1 Ngày</button>
+    <button class="tab-btn" onclick="switchTab('day2')">2 Ngày</button>
+    <button class="tab-btn" onclick="switchTab('weekend')">Cuối Tuần</button>
+  </div>
+
+  <!-- 1 day -->
+  <div class="tab-pane active" id="tab-day1">
+    <div class="iti-timeline">
+      <div class="iti-item fade-in">
+        <div class="iti-time">05:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Khởi Hành Từ TP.HCM</div>
+          <div class="iti-desc">Xuất phát từ TP.HCM theo QL22 hướng Tây Ninh (~100km, khoảng 2 giờ). Nên đi sớm để tránh kẹt xe và kịp đón bình minh trên núi.</div>
+          <span class="iti-badge">Xe Cá Nhân / Xe Khách</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-1">
+        <div class="iti-time">07:30</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Đến Núi Bà Đen — Ăn Sáng</div>
+          <div class="iti-desc">Ăn sáng tại các quán ẩm thực địa phương gần khu vực núi. Đặc sản gợi ý: bánh canh Tây Ninh, bánh tráng muối ớt.</div>
+          <span class="iti-badge">Ẩm Thực Địa Phương</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-2">
+        <div class="iti-time">08:30</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Mua Vé — Lên Cáp Treo</div>
+          <div class="iti-desc">Mua vé cáp treo tại quầy Sun World (giá ~250.000–300.000 đ/người khứ hồi). Tận hưởng hành trình 15 phút ngắm mây núi hùng vĩ từ trên cao.</div>
+          <span class="iti-badge">Sun World · Cáp Treo 3 Dây</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-3">
+        <div class="iti-time">09:30</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Tham Quan Đỉnh Núi & Điện Bà</div>
+          <div class="iti-desc">Chiêm bái Điện Bà, dâng hương tại chùa trên đỉnh, ngắm toàn cảnh vùng Tây Ninh từ độ cao 986m. Trải nghiệm không gian tâm linh và mây trời bao phủ.</div>
+          <span class="iti-badge">Điểm Chính · Linh Thiêng</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in">
+        <div class="iti-time">12:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Xuống Núi — Ăn Trưa</div>
+          <div class="iti-desc">Đi cáp treo về hoặc men theo đường mòn bộ xuống (1–1.5 giờ). Ăn trưa với các món đặc sản Tây Ninh như bò tơ, canh chua cá lóc.</div>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-1">
+        <div class="iti-time">14:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Tham Quan Khu Giải Trí Sun World</div>
+          <div class="iti-desc">Khám phá khu vui chơi, vườn thú và các trò chơi hiện đại tại Sun World Tây Ninh. Lý tưởng cho gia đình và nhóm bạn trẻ.</div>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-2">
+        <div class="iti-time">17:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Quay Về TP.HCM</div>
+          <div class="iti-desc">Mua đặc sản Tây Ninh (bánh tráng, muối tôm, mãng cầu) rồi lên đường về thành phố. Về đến nơi khoảng 19:30–20:00.</div>
+          <span class="iti-badge">~2.5 Giờ Lái Xe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 day -->
+  <div class="tab-pane" id="tab-day2">
+    <div class="iti-timeline">
+      <div class="iti-item fade-in">
+        <div class="iti-time">Ngày 1 · 07:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Khởi Hành & Nhận Phòng</div>
+          <div class="iti-desc">Xuất phát sớm, đến Tây Ninh khoảng 9:30. Nhận phòng khách sạn/resort gần khu vực núi. Buổi chiều thảnh thơi dạo phố thị xã Tây Ninh.</div>
+          <span class="iti-badge">Nghỉ Dưỡng · Khám Phá</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-1">
+        <div class="iti-time">Ngày 1 · 15:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Viếng Tòa Thánh Tây Ninh</div>
+          <div class="iti-desc">Tham quan Tòa Thánh Cao Đài — kiệt tác kiến trúc tâm linh độc đáo nhất Việt Nam, cách thị xã 4km. Xem lễ vào các buổi 6h, 12h, 18h.</div>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-2">
+        <div class="iti-time">Ngày 2 · 05:30</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Leo Núi Đón Bình Minh</div>
+          <div class="iti-desc">Đây là trải nghiệm đặc biệt nhất: leo bộ lên núi từ sáng sớm theo đường mòn, đón bình minh tuyệt đẹp trên đỉnh núi trong làn sương mù.</div>
+          <span class="iti-badge">Trải Nghiệm Đặc Biệt</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-3">
+        <div class="iti-time">Ngày 2 · 10:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Hành Hương Toàn Bộ Điểm Thờ</div>
+          <div class="iti-desc">Viếng đầy đủ các điểm tâm linh trên đường: Chùa Hội Sơn, Điện Bà, Chùa Hang, thác nước và các hang động huyền bí trên sườn núi.</div>
+        </div>
+      </div>
+      <div class="iti-item fade-in">
+        <div class="iti-time">Ngày 2 · 14:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Ăn Trưa & Mua Đặc Sản · Về HCM</div>
+          <div class="iti-desc">Thưởng thức bữa trưa đặc sản Tây Ninh. Mua các đặc sản về làm quà: bánh tráng phơi sương, muối tôm, mãng cầu ta, kẹo đậu phộng.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekend -->
+  <div class="tab-pane" id="tab-weekend">
+    <div class="iti-timeline">
+      <div class="iti-item fade-in">
+        <div class="iti-time">Thứ 6 · 17:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Rời TP.HCM Sau Giờ Làm</div>
+          <div class="iti-desc">Tránh kẹt xe bằng cách xuất phát sau 17:00. Đến Tây Ninh khoảng 19:30–20:00. Ăn tối và nghỉ ngơi chuẩn bị cho hành trình 2 ngày.</div>
+          <span class="iti-badge">3 Ngày · Trọn Vẹn</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-1">
+        <div class="iti-time">Thứ 7 · Cả Ngày</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Ngày Leo Núi & Tâm Linh</div>
+          <div class="iti-desc">Dành trọn ngày thứ 7 cho Núi Bà Đen: bình minh trên đỉnh, hành hương Điện Bà, khám phá hang động, chiều tận hưởng Sun World. Cắm trại qua đêm (tùy chọn).</div>
+          <span class="iti-badge">Leo Núi · Tâm Linh · Sun World</span>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-2">
+        <div class="iti-time">Chủ Nhật · Sáng</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Tòa Thánh & Hồ Dầu Tiếng</div>
+          <div class="iti-desc">Buổi sáng viếng Tòa Thánh Cao Đài. Ghé Hồ Dầu Tiếng — hồ nhân tạo lớn nhất Việt Nam (110km²), tuyệt đẹp cho ảnh sáng sớm và picnic.</div>
+        </div>
+      </div>
+      <div class="iti-item fade-in fade-in-delay-3">
+        <div class="iti-time">Chủ Nhật · 15:00</div>
+        <div class="iti-dot"></div>
+        <div class="iti-body">
+          <div class="iti-title">Mua Đặc Sản & Trở Về</div>
+          <div class="iti-desc">Dừng chân tại chợ Tây Ninh hoặc các cơ sở đặc sản. Về đến TP.HCM trước giờ cao điểm tối Chủ Nhật.</div>
+          <span class="iti-badge">Nghỉ Sớm — Tránh Kẹt Xe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISITOR TIPS ═══ -->
+<section id="tips">
+  <div class="why-header fade-in" style="text-align:center">
+    <span class="section-tag">— Thông Tin Hữu Ích</span>
+    <h2 class="section-title">Cẩm Nang<br><em>Du Khách</em></h2>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card fade-in fade-in-delay-1">
+      <svg class="tip-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="19" stroke="#ee9b00" stroke-width="0.8" opacity="0.4"/>
+        <path d="M22 6 C22 6 10 16 10 26 C10 32 15 37 22 37 C29 37 34 32 34 26 C34 16 22 6 22 6Z" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.06)"/>
+        <text x="22" y="27" text-anchor="middle" fill="#ee9b00" font-size="11" font-family="Be Vietnam Pro" font-weight="500">🌤</text>
+      </svg>
+      <h3 class="tip-title">Thời Gian Lý Tưởng</h3>
+      <ul class="tip-items">
+        <li>Mùa khô (tháng 12 – 4): Thời tiết đẹp, ít mưa, thích hợp leo núi và ngắm cảnh</li>
+        <li>Tháng Giêng âm lịch: Lễ Hội Xuân Núi Bà Đen rất đặc sắc nhưng đông đúc</li>
+        <li>Tránh mùa mưa (tháng 5–11): Đường trơn, tầm nhìn kém, tiềm ẩn nguy hiểm</li>
+        <li>Sáng sớm (5:00–8:00): Ngắm mây mù, bình minh huyền ảo trên đỉnh núi</li>
+        <li>Ngày thường: Ít đông hơn, trải nghiệm trầm lắng và tâm linh hơn</li>
+      </ul>
+    </div>
+    <div class="tip-card fade-in fade-in-delay-2">
+      <svg class="tip-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 8 L22 36M8 22 L36 22" stroke="#ee9b00" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="22" cy="22" r="14" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.04)"/>
+        <path d="M22 14 Q26 18 26 22 Q26 26 22 30 Q18 26 18 22 Q18 18 22 14Z" fill="rgba(238,155,0,0.12)" stroke="#ee9b00" stroke-width="0.6"/>
+      </svg>
+      <h3 class="tip-title">Cách Di Chuyển Từ HCM</h3>
+      <ul class="tip-items">
+        <li>Xe tự lái: Theo QL22 (Hùng Vương – Xuyên Á), ~100km, 1.5–2.5 giờ tùy giờ</li>
+        <li>Xe khách: Bến xe Miền Tây → Tây Ninh, 2–3 giờ, giá ~80.000–120.000 đ</li>
+        <li>Xe khách trực tiếp: Nhiều hãng chạy HCM–Núi Bà Đen (Phú Lâm, Mạnh Hiệp)</li>
+        <li>Thuê xe máy: Từ Tây Ninh thị xã đến núi ~10km, đường đẹp dễ đi</li>
+        <li>Tour trọn gói: Nhiều công ty du lịch HCM có tour 1–2 ngày tiện lợi</li>
+      </ul>
+    </div>
+    <div class="tip-card fade-in fade-in-delay-3">
+      <svg class="tip-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="28" height="22" rx="2" stroke="#ee9b00" stroke-width="0.8" fill="rgba(238,155,0,0.04)"/>
+        <path d="M8 18 L36 18" stroke="#ee9b00" stroke-width="0.8"/>
+        <circle cx="15" cy="15" r="2" fill="#ee9b00" opacity="0.5"/>
+        <circle cx="22" cy="15" r="2" fill="#ee9b00" opacity="0.5"/>
+        <path d="M14 26 L20 26M14 30 L26 30" stroke="#ee9b00" stroke-width="0.8" opacity="0.6"/>
+        <path d="M30 26 L34 28 L30 30" stroke="#ee9b00" stroke-width="0.8" fill="none" opacity="0.7"/>
+      </svg>
+      <h3 class="tip-title">Giá Vé & Chi Phí Tham Khảo</h3>
+      <ul class="tip-items">
+        <li>Cáp treo khứ hồi (người lớn): ~250.000 – 300.000 đ</li>
+        <li>Cáp treo khứ hồi (trẻ em): ~180.000 – 220.000 đ</li>
+        <li>Vé vào cổng Sun World: ~100.000 đ (riêng khu vui chơi)</li>
+        <li>Trekking tự do: Miễn phí (đường mòn công cộng)</li>
+        <li>Khách sạn gần khu vực: 400.000 – 2.000.000 đ/đêm</li>
+        <li>Tổng chi phí 1 ngày/người (từ HCM): ~500.000 – 1.200.000 đ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="gallery-header fade-in">
+    <span class="section-tag">— Khoảnh Khắc Thiêng Liêng</span>
+    <h2 class="section-title">Thư Viện<br><em>Hình Ảnh</em></h2>
+  </div>
+  <div class="gallery-mosaic">
+    <!-- Large main -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 600 540" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs>
+          <linearGradient id="g1-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#060e06"/>
+            <stop offset="50%" stop-color="#0f1e0d"/>
+            <stop offset="100%" stop-color="#0a1508"/>
+          </linearGradient>
+          <radialGradient id="g1-glow" cx="50%" cy="35%" r="40%">
+            <stop offset="0%" stop-color="rgba(238,155,0,0.15)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="540" fill="url(#g1-bg)"/>
+        <rect width="600" height="540" fill="url(#g1-glow)"/>
+        <!-- Full mountain sunrise scene -->
+        <circle cx="300" cy="180" r="60" fill="#ee9b00" opacity="0.35" filter="blur(20px)"/>
+        <circle cx="300" cy="160" r="35" fill="#ee9b00" opacity="0.7"/>
+        <circle cx="288" cy="150" r="25" fill="#0f1e0d" opacity="0.4"/>
+        <!-- Rays -->
+        <g stroke="rgba(238,155,0,0.12)" stroke-width="2" filter="blur(3px)">
+          <line x1="300" y1="125" x2="300" y2="50"/><line x1="340" y1="135" x2="380" y2="80"/><line x1="260" y1="135" x2="220" y2="80"/>
+          <line x1="355" y1="160" x2="430" y2="130"/><line x1="245" y1="160" x2="170" y2="130"/>
+        </g>
+        <!-- Mountain main -->
+        <path d="M0,400 Q100,280 200,310 Q280,200 340,120 Q370,150 420,260 Q480,300 600,380 L600,540 L0,540Z" fill="#0d1a0c"/>
+        <!-- Mist band -->
+        <ellipse cx="300" cy="380" rx="300" ry="40" fill="rgba(200,197,188,0.1)" filter="blur(15px)"/>
+        <ellipse cx="300" cy="350" rx="250" ry="30" fill="rgba(200,197,188,0.07)" filter="blur(10px)"/>
+        <!-- Temple on peak -->
+        <g transform="translate(310,95)" fill="#0a0806" opacity="0.9">
+          <rect x="5" y="50" width="40" height="40"/>
+          <polygon points="0,50 25,28 50,50"/>
+          <rect x="8" y="38" width="34" height="14"/>
+          <polygon points="8,38 25,20 42,38"/>
+          <rect x="14" y="28" width="22" height="12"/>
+          <polygon points="14,28 25,14 36,28"/>
+          <line x1="25" y1="14" x2="25" y2="5" stroke="#0a0806" stroke-width="2"/>
+        </g>
+        <!-- Foreground trees -->
+        <g fill="#070f06">
+          <polygon points="0,540 30,470 60,540"/>
+          <polygon points="40,540 75,460 110,540"/>
+          <polygon points="500,540 535,465 570,540"/>
+          <polygon points="540,540 575,470 610,540"/>
+          <polygon points="270,540 295,490 320,540"/>
+          <polygon points="300,540 328,485 356,540"/>
+        </g>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Bình Minh Trên Đỉnh Núi Bà Đen</div>
+    </div>
+    <!-- Temple -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <rect width="380" height="260" fill="#0d0a06"/>
+        <rect width="380" height="260" fill="radial-gradient(ellipse at 50% 40%, rgba(139,26,26,0.2), transparent)"/>
+        <defs><radialGradient id="temple-grd" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(139,26,26,0.2)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <rect width="380" height="260" fill="url(#temple-grd)"/>
+        <rect x="60" y="80" width="260" height="180" fill="#100c08"/>
+        <polygon points="50,80 190,20 330,80" fill="#150e08"/>
+        <rect x="70" y="55" width="240" height="28" fill="#130c06"/>
+        <polygon points="65,55 190,5 315,55" fill="#180e08"/>
+        <rect x="80" y="38" width="220" height="20" fill="#100a06"/>
+        <polygon points="78,38 190,-8 302,38" fill="#1a0e08"/>
+        <line x1="190" y1="-8" x2="190" y2="-20" stroke="#ee9b00" stroke-width="2"/>
+        <polygon points="183,-15 190,-28 197,-15" fill="#ee9b00" opacity="0.7"/>
+        <g fill="rgba(238,155,0,0.7)">
+          <ellipse cx="130" cy="120" rx="10" ry="15"/>
+          <ellipse cx="250" cy="120" rx="10" ry="15"/>
+        </g>
+        <rect x="160" y="170" width="60" height="90" fill="#1a1208" rx="2"/>
+        <rect x="164" y="173" width="22" height="45" fill="rgba(238,155,0,0.12)" rx="1"/>
+        <rect x="194" y="173" width="22" height="45" fill="rgba(238,155,0,0.12)" rx="1"/>
+        <path d="M50,80 Q190,70 330,80" stroke="#ee9b00" stroke-width="0.5" fill="none" opacity="0.3"/>
+        <path d="M65,55 Q190,46 315,55" stroke="#ee9b00" stroke-width="0.5" fill="none" opacity="0.3"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Điện Bà Linh Thiêng</div>
+    </div>
+    <!-- Cable car -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs><linearGradient id="cab-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#080d06"/><stop offset="100%" stop-color="#0f1e10"/></linearGradient></defs>
+        <rect width="380" height="260" fill="url(#cab-bg)"/>
+        <path d="M0,180 Q80,100 160,140 Q240,80 320,110 Q350,95 380,120 L380,260 L0,260Z" fill="#0a1208"/>
+        <path d="M0,210 Q120,170 200,185 Q300,170 380,195 L380,260 L0,260Z" fill="#080e06"/>
+        <ellipse cx="190" cy="195" rx="180" ry="30" fill="rgba(200,197,188,0.12)" filter="blur(12px)"/>
+        <rect x="50" y="80" width="5" height="120" fill="#1a2a15"/>
+        <rect x="290" y="60" width="5" height="140" fill="#1a2a15"/>
+        <line x1="52" y1="85" x2="292" y2="65" stroke="#2a3a25" stroke-width="1.5"/>
+        <line x1="52" y1="93" x2="292" y2="73" stroke="#2a3a25" stroke-width="1"/>
+        <rect x="148" y="73" width="30" height="20" rx="3" fill="#ee9b00" opacity="0.85"/>
+        <rect x="152" y="76" width="9" height="14" fill="rgba(240,237,232,0.3)" rx="1"/>
+        <rect x="164" y="76" width="9" height="14" fill="rgba(240,237,232,0.3)" rx="1"/>
+        <rect x="196" y="116" width="24" height="16" rx="2" fill="#ee9b00" opacity="0.65"/>
+        <ellipse cx="190" cy="80" rx="50" ry="20" fill="rgba(238,155,0,0.1)" filter="blur(8px)"/>
+        <g fill="#070f06">
+          <polygon points="0,260 25,215 50,260"/>
+          <polygon points="330,260 355,215 380,260"/>
+        </g>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Cáp Treo 3 Dây Sun World</div>
+    </div>
+    <!-- Festival - wide -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs><radialGradient id="fest-glow" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(200,80,20,0.2)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <rect width="760" height="260" fill="#0a0806"/>
+        <rect width="760" height="260" fill="url(#fest-glow)"/>
+        <path d="M0,200 Q200,140 380,160 Q560,140 760,200 L760,260 L0,260Z" fill="#0d0c08"/>
+        <!-- Lanterns many -->
+        <g>
+          <ellipse cx="100" cy="80" rx="14" ry="20" fill="#ee9b00" opacity="0.75"/><line x1="100" y1="100" x2="100" y2="115" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="160" cy="60" rx="12" ry="17" fill="#ee9b00" opacity="0.65"/><line x1="160" y1="77" x2="160" y2="92" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="220" cy="90" rx="14" ry="20" fill="#ee9b00" opacity="0.8"/><line x1="220" y1="110" x2="220" y2="125" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="300" cy="50" rx="16" ry="22" fill="#ee9b00" opacity="0.7"/><line x1="300" y1="72" x2="300" y2="88" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="380" cy="75" rx="14" ry="20" fill="#ee9b00" opacity="0.75"/><line x1="380" y1="95" x2="380" y2="110" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="460" cy="55" rx="12" ry="18" fill="#ee9b00" opacity="0.65"/><line x1="460" y1="73" x2="460" y2="88" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="540" cy="85" rx="14" ry="20" fill="#ee9b00" opacity="0.7"/><line x1="540" y1="105" x2="540" y2="120" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="620" cy="65" rx="12" ry="17" fill="#ee9b00" opacity="0.8"/><line x1="620" y1="82" x2="620" y2="97" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+          <ellipse cx="690" cy="80" rx="14" ry="20" fill="#ee9b00" opacity="0.65"/><line x1="690" y1="100" x2="690" y2="115" stroke="rgba(238,155,0,0.4)" stroke-width="1.5"/>
+        </g>
+        <!-- Connecting strings -->
+        <path d="M0,40 Q95,55 160,45 Q215,70 300,35 Q385,60 460,40 Q540,65 620,50 Q660,58 760,42" stroke="rgba(238,155,0,0.2)" stroke-width="1" fill="none"/>
+        <!-- Glow halos on lanterns -->
+        <g filter="blur(8px)" opacity="0.3">
+          <circle cx="100" cy="80" r="20" fill="#ee9b00"/>
+          <circle cx="300" cy="50" r="22" fill="#ee9b00"/>
+          <circle cx="540" cy="85" r="20" fill="#ee9b00"/>
+        </g>
+        <!-- Silhouette crowd -->
+        <path d="M0,260 Q50,230 100,220 Q150,235 200,215 Q250,225 300,210 Q350,222 400,212 Q450,224 500,215 Q550,228 600,218 Q650,232 700,222 Q730,230 760,215 L760,260Z" fill="#070906"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Lễ Hội Xuân Đêm Núi Bà Đen</div>
+    </div>
+    <!-- Trekking -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <rect width="380" height="260" fill="#080d06"/>
+        <path d="M0,160 Q80,100 160,130 Q200,90 240,70 Q280,90 320,130 Q350,115 380,140 L380,260 L0,260Z" fill="#0d1a0c"/>
+        <path d="M0,200 Q100,165 180,175 Q260,162 380,185 L380,260 L0,260Z" fill="#0a1208"/>
+        <g fill="#0a1508">
+          <polygon points="20,200 45,150 70,200"/>
+          <polygon points="60,205 90,148 120,205"/>
+          <polygon points="250,195 280,148 310,195"/>
+          <polygon points="290,200 320,152 350,200"/>
+        </g>
+        <!-- Path winding up -->
+        <path d="M190,260 Q180,230 185,200 Q190,175 180,150 Q175,130 185,110 Q190,95 195,80" stroke="rgba(238,155,0,0.25)" stroke-width="2" fill="none" stroke-dasharray="5,4"/>
+        <!-- Hiker figure -->
+        <g transform="translate(182,155)">
+          <circle cx="0" cy="-15" r="6" fill="rgba(238,155,0,0.4)" stroke="#ee9b00" stroke-width="0.8"/>
+          <line x1="0" y1="-9" x2="0" y2="8" stroke="#ee9b00" stroke-width="1.2"/>
+          <line x1="0" y1="-2" x2="-8" y2="5" stroke="#ee9b00" stroke-width="1"/>
+          <line x1="0" y1="-2" x2="8" y2="4" stroke="#ee9b00" stroke-width="1"/>
+          <line x1="0" y1="8" x2="-6" y2="18" stroke="#ee9b00" stroke-width="1"/>
+          <line x1="0" y1="8" x2="6" y2="18" stroke="#ee9b00" stroke-width="1"/>
+          <!-- Trekking pole -->
+          <line x1="8" y1="0" x2="14" y2="18" stroke="#ee9b00" stroke-width="0.8"/>
+        </g>
+        <!-- Sun rays/mist at top -->
+        <ellipse cx="190" cy="90" rx="50" ry="20" fill="rgba(238,155,0,0.15)" filter="blur(8px)"/>
+        <ellipse cx="190" cy="185" rx="120" ry="20" fill="rgba(200,197,188,0.1)" filter="blur(10px)"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Đường Mòn Khám Phá Rừng</div>
+    </div>
+    <!-- Mist view -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs><linearGradient id="mv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#060e08"/><stop offset="60%" stop-color="#0f1e10"/><stop offset="100%" stop-color="#0a1808"/></linearGradient></defs>
+        <rect width="380" height="260" fill="url(#mv-bg)"/>
+        <!-- Layers of mountains in mist -->
+        <path d="M0,150 Q80,90 150,110 Q220,70 290,100 Q330,85 380,110 L380,260 L0,260Z" fill="#0a1208" opacity="0.5"/>
+        <ellipse cx="190" cy="120" rx="190" ry="40" fill="rgba(200,197,188,0.18)" filter="blur(20px)"/>
+        <path d="M0,175 Q100,130 180,145 Q260,128 380,155 L380,260 L0,260Z" fill="#0d1a0c" opacity="0.7"/>
+        <ellipse cx="190" cy="155" rx="200" ry="35" fill="rgba(200,197,188,0.14)" filter="blur(15px)"/>
+        <path d="M0,200 Q120,165 200,175 Q290,162 380,185 L380,260 L0,260Z" fill="#0a1208"/>
+        <!-- Mist clouds overlapping -->
+        <ellipse cx="80" cy="185" rx="100" ry="30" fill="rgba(240,237,232,0.1)" filter="blur(18px)"/>
+        <ellipse cx="280" cy="195" rx="110" ry="28" fill="rgba(240,237,232,0.08)" filter="blur(15px)"/>
+        <ellipse cx="180" cy="170" rx="130" ry="25" fill="rgba(240,237,232,0.07)" filter="blur(12px)"/>
+        <!-- Gold shimmer line at horizon -->
+        <ellipse cx="190" cy="138" rx="120" ry="8" fill="rgba(238,155,0,0.18)" filter="blur(8px)"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Biển Mây Sáng Sớm</div>
+    </div>
+    <!-- New: Forest & Waterfall -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs>
+          <linearGradient id="forest-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(10,147,150,0.3)"/>
+            <stop offset="100%" stop-color="#050a05"/>
+          </linearGradient>
+          <filter id="mist">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3"/>
+          </filter>
+        </defs>
+        <rect width="300" height="260" fill="url(#forest-bg)"/>
+        <!-- Sky with mist -->
+        <ellipse cx="150" cy="60" rx="150" ry="40" fill="rgba(200,197,188,0.08)" filter="url(#mist)"/>
+        <!-- Waterfall -->
+        <path d="M140,40 Q138,80 140,140 Q142,180 140,220" stroke="rgba(200,230,240,0.4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M160,45 Q158,90 160,150 Q162,190 160,220" stroke="rgba(200,230,240,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Rocks -->
+        <ellipse cx="120" cy="220" rx="40" ry="15" fill="#1a2a1f"/>
+        <ellipse cx="180" cy="220" rx="35" ry="12" fill="#1f3028"/>
+        <!-- Trees -->
+        <g fill="#0a1608">
+          <polygon points="40,120 60,60 80,120"/>
+          <polygon points="220,130 245,50 270,130"/>
+          <polygon points="90,160 105,110 120,160"/>
+          <polygon points="180,170 200,100 220,170"/>
+        </g>
+        <!-- Foreground mist -->
+        <rect width="300" height="80" y="180" fill="rgba(200,197,188,0.12)" filter="url(#mist)"/>
+        <!-- Glow effect -->
+        <ellipse cx="150" cy="140" rx="80" ry="60" fill="rgba(238,155,0,0.06)" filter="blur(15px)"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Thác Nước Rừng Xanh</div>
+    </div>
+    <!-- New: Temple Detail -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs>
+          <radialGradient id="temple-detail" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="rgba(238,155,0,0.2)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <rect width="300" height="260" fill="#0d0a06"/>
+        <rect width="300" height="260" fill="url(#temple-detail)"/>
+        <!-- Mountain background -->
+        <path d="M0,140 Q80,80 150,90 Q220,80 300,140 L300,260 L0,260Z" fill="#080e08" opacity="0.8"/>
+        <!-- Temple front -->
+        <g transform="translate(80,100)">
+          <rect x="0" y="40" width="140" height="100" fill="#100c08"/>
+          <polygon points="0,40 70,10 140,40" fill="#1a1408"/>
+          <rect x="20" y="50" width="30" height="45" fill="#1a1008"/>
+          <rect x="90" y="50" width="30" height="45" fill="#1a1008"/>
+          <circle cx="35" cy="75" r="4" fill="rgba(238,155,0,0.6)"/>
+          <circle cx="105" cy="75" r="4" fill="rgba(238,155,0,0.6)"/>
+        </g>
+        <!-- Lanterns -->
+        <ellipse cx="60" cy="120" rx="8" ry="12" fill="#ee9b00" opacity="0.7"/>
+        <ellipse cx="240" cy="125" rx="8" ry="12" fill="#ee9b00" opacity="0.65"/>
+        <!-- Incense smoke -->
+        <path d="M150,90 Q145,70 150,50" stroke="rgba(200,197,188,0.15)" stroke-width="1.5" fill="none"/>
+        <!-- Pilgrims -->
+        <circle cx="60" cy="200" r="6" fill="rgba(240,237,232,0.3)"/>
+        <circle cx="150" cy="205" r="5" fill="rgba(240,237,232,0.25)"/>
+        <circle cx="240" cy="200" r="6" fill="rgba(240,237,232,0.3)"/>
+        <!-- Prayer lines -->
+        <line x1="70" y1="190" x2="80" y2="210" stroke="rgba(238,155,0,0.15)" stroke-width="0.5"/>
+        <line x1="140" y1="195" x2="160" y2="210" stroke="rgba(238,155,0,0.15)" stroke-width="0.5"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Hành Hương Linh Thiêng</div>
+    </div>
+    <!-- New: Mountain & Cloud -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" style="height:100%;object-fit:cover">
+        <defs>
+          <linearGradient id="peak-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(238,155,0,0.3)"/>
+            <stop offset="50%" stop-color="rgba(10,147,150,0.15)"/>
+            <stop offset="100%" stop-color="#060c06"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="260" fill="url(#peak-grad)"/>
+        <!-- Main peak -->
+        <polygon points="150,30 50,140 250,140 200,80 150,40 100,80" fill="#0d1a0d" opacity="0.9"/>
+        <!-- Secondary peaks -->
+        <polygon points="80,150 20,200 140,200" fill="#0a1208" opacity="0.7"/>
+        <polygon points="220,160 280,200 180,200" fill="#0a1208" opacity="0.65"/>
+        <!-- Clouds around peak -->
+        <ellipse cx="100" cy="110" rx="45" ry="20" fill="rgba(200,197,188,0.15)" filter="blur(8px)"/>
+        <ellipse cx="200" cy="120" rx="50" ry="22" fill="rgba(200,197,188,0.12)" filter="blur(7px)"/>
+        <!-- Sun rays -->
+        <line x1="150" y1="20" x2="150" y2="5" stroke="rgba(238,155,0,0.15)" stroke-width="3"/>
+        <line x1="180" y1="30" x2="195" y2="20" stroke="rgba(238,155,0,0.1)" stroke-width="2"/>
+        <line x1="120" y1="30" x2="105" y2="20" stroke="rgba(238,155,0,0.1)" stroke-width="2"/>
+        <!-- Foreground hills -->
+        <path d="M0,180 Q100,140 150,160 Q200,140 300,180 L300,260 L0,260Z" fill="#080f08"/>
+        <!-- Light reflection on earth -->
+        <ellipse cx="150" cy="240" rx="100" ry="15" fill="rgba(238,155,0,0.04)" filter="blur(10px)"/>
+      </svg>
+      <div class="gallery-overlay"></div>
+      <div class="gallery-caption">Đỉnh Núi Trong Sương Khí</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Núi Bà <span>Đen</span></div>
+      <p class="footer-brand-desc">Ngọn núi linh thiêng nhất Nam Bộ — nơi đất trời giao hoà, nơi hàng triệu tâm hồn tìm về bình yên và kết nối với cội nguồn văn hoá dân tộc.</p>
+      <div class="footer-social">
+        <a class="social-btn" title="Facebook">f</a>
+        <a class="social-btn" title="Instagram">ig</a>
+        <a class="social-btn" title="YouTube">yt</a>
+        <a class="social-btn" title="TikTok">tt</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Khám Phá</h4>
+      <ul class="footer-links">
+        <li><a>Cáp Treo Sun World</a></li>
+        <li><a>Điện Bà Linh Thiêng</a></li>
+        <li><a>Trekking Leo Núi</a></li>
+        <li><a>Hang Động & Thác Nước</a></li>
+        <li><a>Khu Giải Trí</a></li>
+        <li><a>Vườn Thú Tây Ninh</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Thông Tin</h4>
+      <ul class="footer-links">
+        <li><a>Lịch Trình Gợi Ý</a></li>
+        <li><a>Giá Vé Tham Quan</a></li>
+        <li><a>Lễ Hội Xuân Núi Bà</a></li>
+        <li><a>Ẩm Thực Tây Ninh</a></li>
+        <li><a>Lưu Trú Gần Núi</a></li>
+        <li><a>Hỏi Đáp Thường Gặp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Liên Hệ</h4>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-text">Núi Bà Đen, thị xã Tây Ninh, tỉnh Tây Ninh, Việt Nam</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📞</span>
+        <span class="contact-text">Đường dây hỗ trợ: 1900 636 660</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">✉</span>
+        <span class="contact-text">info@nuibaden.com.vn</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">🕐</span>
+        <span class="contact-text">Mở cửa: 5:00 – 18:30 hàng ngày<br/>Cáp treo: 5:30 – 17:30</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map placeholder -->
+  <div class="footer-map">
+    <svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="200" fill="#0a1208"/>
+      <!-- Simplified map grid -->
+      <g stroke="rgba(238,155,0,0.06)" stroke-width="1" fill="none">
+        <line x1="0" y1="50" x2="1200" y2="50"/>
+        <line x1="0" y1="100" x2="1200" y2="100"/>
+        <line x1="0" y1="150" x2="1200" y2="150"/>
+        <line x1="200" y1="0" x2="200" y2="200"/>
+        <line x1="400" y1="0" x2="400" y2="200"/>
+        <line x1="600" y1="0" x2="600" y2="200"/>
+        <line x1="800" y1="0" x2="800" y2="200"/>
+        <line x1="1000" y1="0" x2="1000" y2="200"/>
+      </g>
+      <!-- Roads -->
+      <path d="M0,130 Q200,115 350,120 Q500,105 600,100 Q700,95 900,105 Q1050,110 1200,100" stroke="rgba(238,155,0,0.2)" stroke-width="2" fill="none"/>
+      <path d="M600,0 Q590,50 595,100 Q598,150 600,200" stroke="rgba(238,155,0,0.15)" stroke-width="1.5" fill="none"/>
+      <!-- Mountain marker -->
+      <circle cx="620" cy="98" r="16" fill="rgba(238,155,0,0.15)" stroke="#ee9b00" stroke-width="1"/>
+      <circle cx="620" cy="98" r="6" fill="#ee9b00"/>
+      <path d="M612,90 L620,78 L628,90Z" fill="#ee9b00" opacity="0.8"/>
+      <!-- HCM City marker -->
+      <circle cx="950" cy="120" r="10" fill="rgba(238,155,0,0.1)" stroke="rgba(238,155,0,0.4)" stroke-width="0.8"/>
+      <circle cx="950" cy="120" r="4" fill="rgba(238,155,0,0.5)"/>
+      <!-- Road connecting -->
+      <path d="M638,98 Q750,100 940,120" stroke="rgba(238,155,0,0.3)" stroke-width="1.5" stroke-dasharray="6,4" fill="none"/>
+      <!-- Labels -->
+      <text x="605" y="128" fill="rgba(238,155,0,0.7)" font-size="10" font-family="Be Vietnam Pro" text-anchor="middle">Núi Bà Đen</text>
+      <text x="950" y="143" fill="rgba(238,155,0,0.5)" font-size="9" font-family="Be Vietnam Pro" text-anchor="middle">TP.HCM ~100km</text>
+      <text x="790" y="96" fill="rgba(238,155,0,0.35)" font-size="9" font-family="Be Vietnam Pro" text-anchor="middle">QL22 · 1.5–2.5 giờ</text>
+    </svg>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Núi Bà Đen – Tây Ninh. Được phát triển với tình yêu dành cho di sản Việt Nam.</div>
+    <div style="display:flex;gap:2rem">
+      <a style="font-size:0.72rem;color:rgba(240,237,232,0.2);text-decoration:none;cursor:pointer">Chính Sách</a>
+      <a style="font-size:0.72rem;color:rgba(240,237,232,0.2);text-decoration:none;cursor:pointer">Bảo Mật</a>
+      <a style="font-size:0.72rem;color:rgba(240,237,232,0.2);text-decoration:none;cursor:pointer">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Lantern particles ──
+const container = document.getElementById('lanterns');
+const count = 18;
+for (let i = 0; i < count; i++) {
+  const l = document.createElement('div');
+  l.className = 'lantern';
+  const left = 15 + Math.random() * 70;
+  const delay = Math.random() * 12;
+  const dur = 12 + Math.random() * 16;
+  const drift = (Math.random() - 0.5) * 120;
+  const size = 4 + Math.random() * 5;
+  l.style.cssText = `
+    left:${left}%;bottom:${10 + Math.random()*15}%;
+    width:${size}px;height:${size*1.5}px;
+    animation-duration:${dur}s;animation-delay:${delay}s;
+    --drift:${drift}px;
+  `;
+  container.appendChild(l);
+}
+
+// ── Nav scroll ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── Intersection Observer ──
+const fades = document.querySelectorAll('.fade-in');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+fades.forEach(el => obs.observe(el));
+
+// ── Tabs ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Hero parallax ──
+const heroContent = document.querySelector('.hero-content');
+const heroBg = document.querySelector('.hero-mountain');
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  if (s < window.innerHeight) {
+    heroContent.style.transform = `translateY(${s * 0.3}px)`;
+    heroContent.style.opacity = 1 - s / (window.innerHeight * 0.7);
+    heroBg.style.transform = `translateY(${s * 0.15}px)`;
+  }
+}, { passive: true });
+
+// ── Smooth CTA scroll ──
+document.querySelector('.hero-cta').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.querySelector('#why').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
+
